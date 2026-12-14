@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 变更（旧文章里的自指链接统一为 carboncmdr，2026-12-14）
+
+- **为什么改**：GitHub 用户名已从 `xhqing` 改成 `carboncmdr`，但两篇旧文章里的代码位置链接与站内链接还写着旧名（`github.com/xhqing/statistics`、`github.com/xhqing/pipenv-prepare`、`xhqing.github.io/blog`），旧名只是 301 跳转，链接本身不该继续携带旧身份。
+- **改了什么**：《假设检验》5 处（4 个代码位置链接 + 1 个站内旧式锚链接）、《使用 pipenv 流畅创建虚拟环境》1 处（`pipenv-prepare` 仓库链接），源 `post/` 与 `docs/post/` 的 `.md` 和生成页 `index.html` 同步改完；`.commit-cache.md` 的署名口径与 FUNDING 路径同步。
+- **没改的**：`docs/license.md` 里的微信 ID（`xhqingxhqing`）与小红书 ID（`xhqing`）是真实账号名，不是 GitHub 用户名；`CHANGELOG.md` 历史条目保持原样；`AGENTS.md` 里改名沿革的表述属历史记录。
+- **生成页的处理**：`build.py` 的输出由 `docs/post/**.md` 决定，这批改动只是绝对 URL 的文本替换（`rewrite_links` 不处理绝对地址），生成页与源文按同一批字符串就地同步，重跑构建结果一致。
+- **验证**：替换后全仓 `grep xhqing` 只剩许可页两个账号 ID 与 CHANGELOG 历史；`scripts/validate.py` 通过。
+
 ### 变更（署名与版权归属改成 carboncmdr，2026-12-14）
 
 - **为什么改**：GitHub 用户名已从 `xhqing` 改为 `carboncmdr`，许可页与 README 的署名仍写着旧名，读者按图索骥会找不到人。
