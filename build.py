@@ -291,6 +291,7 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
   <p class="tagline">{{ site_tagline }}</p>
   <div class="actions">
   <a class="nav-home" href="{{ root }}"{% if is_home %} aria-current="page"{% endif %}>首页</a>
+  <a class="nav-home" href="{{ root }}license/">许可</a>
   <button class="theme-toggle" type="button" aria-label="切换浅色 / 暗色主题"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.7 8.7 0 1 1 9.7 3.4a6.9 6.9 0 0 0 10.9 10.9z"/></svg></button>
   </div>
 </div></header>
@@ -440,7 +441,7 @@ def extract_math(text: str) -> tuple[str, list[dict]]:
 
     def inline_sub(m: re.Match) -> str:
         tex = m.group(1)
-        if CJK.search(tex) or re.fullmatch(r"[\d,.\s%]+", tex):
+        if CJK.search(tex):
             return m.group(0)
         return add(tex, False)
 
