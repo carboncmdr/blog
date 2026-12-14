@@ -110,7 +110,13 @@ body{
 
 /* ── header ── */
 .site-header{padding:1.6rem 0 0}
-.site-header .wrap{display:flex;align-items:baseline;gap:1rem}
+.site-header .wrap{display:flex;align-items:center;gap:1rem}
+.actions{display:flex;align-items:center;gap:.55rem;margin-left:auto}
+.nav-home{
+  font-size:.78rem;color:var(--muted);text-decoration:none;white-space:nowrap;
+  border:1px solid var(--border);border-radius:999px;padding:.28rem .72rem;transition:.18s;
+}
+.nav-home:hover{border-color:var(--accent);color:var(--accent)}
 .brand{
   font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.02em;
   color:var(--text);text-decoration:none;white-space:nowrap;
@@ -129,15 +135,17 @@ body{
 .intro{padding:3.2rem 0 .5rem}
 .intro p{margin:0;font-size:1rem;color:var(--text-soft)}
 .intro .count-line{color:var(--muted);font-size:.82rem;margin-top:.5rem}
-.cat{margin:3rem 0 1rem;display:flex;align-items:center;gap:.7rem}
+.cat{margin:2.8rem 0 .9rem;display:flex;align-items:center;gap:.55rem}
+.cat .mark{width:7px;height:7px;background:var(--mark-ring);flex:none}
 .cat h2{
-  font-family:var(--serif);font-size:1.02rem;font-weight:600;margin:0;color:var(--text);
+  font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.09em;
+  margin:0;color:var(--muted);
 }
-.cat .count{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.post-list{list-style:none;margin:0;padding:0}
+.cat .count{font-size:.71rem;color:var(--muted);opacity:.65;font-variant-numeric:tabular-nums}
+.post-list{list-style:none;margin:0;padding:0 0 0 1.15rem;border-left:1px solid var(--border);margin-left:3px}
 .post-item{border-top:1px solid var(--border)}
 .post-item:last-child{border-bottom:1px solid var(--border)}
-.post-item a{display:block;padding:1.15rem 0;text-decoration:none;transition:.15s}
+.post-item a{display:block;padding:1rem 0;text-decoration:none;transition:.15s}
 .post-item h3{
   font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.55;
   margin:0 0 .35rem;color:var(--text);transition:color .15s;
@@ -279,7 +287,10 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="{{ root }}">{{ site_title }}</a>
   <p class="tagline">{{ site_tagline }}</p>
+  <div class="actions">
+  {% if not is_home %}<a class="nav-home" href="{{ root }}">首页</a>{% endif %}
   <button class="theme-toggle" type="button" aria-label="切换浅色 / 暗色主题"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.7 8.7 0 1 1 9.7 3.4a6.9 6.9 0 0 0 10.9 10.9z"/></svg></button>
+  </div>
 </div></header>
 <main class="wrap">
 {{ body | safe }}
@@ -524,6 +535,7 @@ def build_post(post: Post, all_posts: list[Post], check: bool) -> list[str]:
         root="../../../",
         site_title=SITE_TITLE,
         site_tagline=SITE_TAGLINE,
+        is_home=False,
         body=body,
         jsonld=jsonld,
     )
@@ -551,7 +563,7 @@ def build_index(posts: list[Post], check: bool) -> None:
     ]
     for cat in cats:
         items = sorted(groups[cat], key=lambda x: (x.order, x.stem))
-        blocks.append(f'<div class="cat"><h2>{cat}</h2><span class="count">{len(items)}</span></div>')
+        blocks.append(f'<div class="cat"><span class="mark"></span><h2>{cat}</h2><span class="count">{len(items)}</span></div>')
         blocks.append('<ul class="post-list">')
         for p in items:
             excerpt = p.desc[:96] + ("…" if len(p.desc) > 96 else "")
@@ -585,6 +597,7 @@ def build_index(posts: list[Post], check: bool) -> None:
         root="",
         site_title=SITE_TITLE,
         site_tagline=SITE_TAGLINE,
+        is_home=True,
         body="".join(blocks) + redirect,
         jsonld=jsonld,
     )
