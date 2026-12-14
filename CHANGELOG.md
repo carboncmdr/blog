@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### 变更（许可页的微信号改成 carboncmdr，2026-12-14）
+
+- **为什么改**：用户 2026-12-14 说微信号也已改成 `carboncmdr`，许可页里的联系方式还写着旧号。
+- **改了什么**：`docs/license.md` 的联系方式一行，微信从 `xhqingxhqing` 改为 `carboncmdr`；小红书 ID 未提，保持原样。
+
 ### 变更（旧文章里的自指链接统一为 carboncmdr，2026-12-14）
 
 - **为什么改**：GitHub 用户名已从 `xhqing` 改成 `carboncmdr`，但两篇旧文章里的代码位置链接与站内链接还写着旧名（`github.com/xhqing/statistics`、`github.com/xhqing/pipenv-prepare`、`xhqing.github.io/blog`），旧名只是 301 跳转，链接本身不该继续携带旧身份。

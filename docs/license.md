@@ -49,6 +49,6 @@
 ## 联系
 
 - GitHub：<https://github.com/carboncmdr>
-- 微信：xhqingxhqing
+- 微信：carboncmdr
 - 邮箱：<huaqing.xu.hk@gmail.com>
 - 小红书：xhqing
