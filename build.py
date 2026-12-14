@@ -121,7 +121,9 @@ body{
   font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.02em;
   color:var(--text);text-decoration:none;white-space:nowrap;
 }
+.brand{display:flex;align-items:center;gap:.6rem}
 .brand:hover{color:var(--accent)}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
 .tagline{color:var(--muted);font-size:.8rem;margin:0;flex:1;line-height:1.5}
 .theme-toggle{
   border:1px solid var(--border);background:transparent;color:var(--muted);
@@ -285,10 +287,10 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="{{ root }}">{{ site_title }}</a>
+  <a class="brand" href="{{ root }}"><img class="avatar" src="{{ root }}assets/avatar.png" width="34" height="34" alt=""><span>{{ site_title }}</span></a>
   <p class="tagline">{{ site_tagline }}</p>
   <div class="actions">
-  {% if not is_home %}<a class="nav-home" href="{{ root }}">首页</a>{% endif %}
+  <a class="nav-home" href="{{ root }}"{% if is_home %} aria-current="page"{% endif %}>首页</a>
   <button class="theme-toggle" type="button" aria-label="切换浅色 / 暗色主题"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.7 8.7 0 1 1 9.7 3.4a6.9 6.9 0 0 0 10.9 10.9z"/></svg></button>
   </div>
 </div></header>
@@ -297,7 +299,7 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
 </main>
 <footer class="site-footer"><div class="wrap">
   <p>{{ author }} · 版权归作者所有</p>
-  <p><a href="{{ root }}">首页</a> · <a href="{{ root }}sitemap.xml">站点地图</a> · <a href="{{ root }}feed.xml">RSS</a></p>
+  <p><a href="{{ root }}">首页</a> · <a href="{{ root }}license/">版权与许可</a> · <a href="{{ root }}sitemap.xml">站点地图</a> · <a href="{{ root }}feed.xml">RSS</a></p>
 </div></footer>
 <script>
 (function(){
@@ -605,6 +607,51 @@ def build_index(posts: list[Post], check: bool) -> None:
         (DOCS / "index.html").write_text(page, encoding="utf-8")
 
 
+
+def build_license(check: bool) -> None:
+    """把 docs/license.md 生成静态页 /license/。
+
+    之前 docsify 时代它靠侧边栏的「关于 → 版权与许可」进，改成静态站后这一页没被生成，
+    线上只剩原始的 .md 文件，读者找不到。
+    """
+    src = DOCS / "license.md"
+    if not src.exists():
+        return
+    lines = src.read_text(encoding="utf-8").split("\n")
+    title = "版权与许可"
+    if lines and lines[0].startswith("# "):
+        title = lines[0][2:].strip()
+        lines = lines[1:]
+    body_md = "\n".join(lines).strip()
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "attr_list", "def_list", "sane_lists"])
+    html = md.convert(body_md)
+    body = f'<article><h1 class="article-title">{title}</h1><div class="content">{html}</div></article>'
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "inLanguage": "zh-CN",
+        "isPartOf": {"@type": "Blog", "name": SITE_TITLE, "url": SITE + "/"},
+    }, ensure_ascii=False)
+    page = PAGE_TMPL.render(
+        title=f"{title} | {SITE_TITLE}",
+        desc=f"{SITE_TITLE} 的版权与许可说明：CC BY 4.0，允许转载与商用，署名即可。",
+        author=AUTHOR,
+        canonical=f"{SITE}/license/",
+        og_type="article",
+        root="../../",
+        site_title=SITE_TITLE,
+        site_tagline=SITE_TAGLINE,
+        is_home=False,
+        body=body,
+        jsonld=jsonld,
+    )
+    if not check:
+        target = DOCS / "license" / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+
+
 def build_short_links(posts: list[Post], check: bool) -> int:
     made = 0
     for p in posts:
@@ -707,6 +754,7 @@ def main() -> int:
     posts = collect()
     build_assets(args.check)
     build_index(posts, args.check)
+    build_license(args.check)
     warnings: list[str] = []
     for p in posts:
         warnings += [f"{p.rel_md}: {w}" for w in build_post(p, posts, args.check)]

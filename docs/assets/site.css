@@ -63,7 +63,9 @@ body{
   font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.02em;
   color:var(--text);text-decoration:none;white-space:nowrap;
 }
+.brand{display:flex;align-items:center;gap:.6rem}
 .brand:hover{color:var(--accent)}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
 .tagline{color:var(--muted);font-size:.8rem;margin:0;flex:1;line-height:1.5}
 .theme-toggle{
   border:1px solid var(--border);background:transparent;color:var(--muted);
