@@ -640,7 +640,7 @@ def build_license(check: bool) -> None:
         author=AUTHOR,
         canonical=f"{SITE}/license/",
         og_type="article",
-        root="../../",
+        root="../",
         site_title=SITE_TITLE,
         site_tagline=SITE_TAGLINE,
         is_home=False,
