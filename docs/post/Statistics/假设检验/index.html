@@ -69,7 +69,7 @@
 <h4 id="_7">计算最小样本量</h4>
 <p>假设我想要达到的功效为80%，显著性水平为5%，通过<code>statsmodels</code>计算最小样本量的步骤如下：</p>
 <p>首先计算出我们想要达到的效应量，即购买转化率提升到33%对应的效应量是多少，然后再通过效应量，功效，显著性水平计算出每组所需的最小样本量。</p>
-<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/sample_size.py
+<pre><code class="language-python">## 代码位置：https://github.com/carboncmdr/statistics/blob/main/ab_test/sample_size.py
 
 from statsmodels.stats.proportion import proportion_effectsize
 from statsmodels.stats.power import zt_ind_solve_power
@@ -83,7 +83,7 @@ print(round(sample_size))
 <p>计算结果是：每组至少需要3762个样本。</p>
 <h4 id="p">计算p值</h4>
 <p>假设两种方案各有5000个用户参与测试，原方案有1545个用户完成转化，优化方案有1670个用户完成转化。用<code>statsmodels</code>计算p值：</p>
-<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/p_value.py
+<pre><code class="language-python">## 代码位置：https://github.com/carboncmdr/statistics/blob/main/ab_test/p_value.py
 from statsmodels.stats.proportion import proportions_ztest
 z_score, p_value = proportions_ztest(count=[1545,1670], nobs=[5000,5000], value=None, alternative='two-sided')
 print(p_value)
@@ -91,7 +91,7 @@ print(p_value)
 <p><code>proportions_ztest</code>函数里的count表示对照组和实验组完成转化的人数，<code>nobs</code>表示各组观测人数(样本数)。</p>
 <p>计算出的p值约为：0.007，p&lt;α=0.05，结果是显著的。</p>
 <h4 id="_8">计算置信区间</h4>
-<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/confidence_interval.py
+<pre><code class="language-python">## 代码位置：https://github.com/carboncmdr/statistics/blob/main/ab_test/confidence_interval.py
 
 p1 = 1545/5000
 p2 = 1670/5000
@@ -115,8 +115,8 @@ print((round(lower,2), round(upper,2))
 </code></pre>
 <p>计算得出置信区间是(0.3, 0.34)。</p>
 <h4 id="cohens-h">计算Cohen's h效应量</h4>
-<p>关于<a href="https://xhqing.github.io/blog/#/post/Statistics/%E7%BB%9F%E8%AE%A1%E5%AD%A6%E5%9F%BA%E7%A1%80%E6%9C%AF%E8%AF%AD">Cohen's h效应量</a></p>
-<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/cohen_h.py
+<p>关于<a href="https://carboncmdr.github.io/blog/#/post/Statistics/%E7%BB%9F%E8%AE%A1%E5%AD%A6%E5%9F%BA%E7%A1%80%E6%9C%AF%E8%AF%AD">Cohen's h效应量</a></p>
+<pre><code class="language-python">## 代码位置：https://github.com/carboncmdr/statistics/blob/main/ab_test/cohen_h.py
 
 import numpy as np
 from statsmodels.stats.proportion import proportion_effectsize
