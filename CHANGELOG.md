@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 变更（署名与版权归属改成 carboncmdr，2026-12-14）
+
+- **为什么改**：GitHub 用户名已从 `xhqing` 改为 `carboncmdr`，许可页与 README 的署名仍写着旧名，读者按图索骥会找不到人。
+- **改了什么**：`docs/license.md` 五处署名（版权归、署名要求、两条中文转载模板、英文模板）、`README.md` 与 `README_cn.md` 的版权行，统一改成 `carboncmdr`。微信号（`xhqingxhqing`）与小红书 ID（`xhqing`）保留原样，那是账号不是 GitHub 名。
+- **验证**：生成的 `/license/` 页里三处署名均为 `carboncmdr`；`validate.py` 通过。
+
 ## [1.10.2] - 2026-12-14
 
 ### 修复（许可页的 root 路径写错，CSS 与首页链接全部 404，2026-12-14）

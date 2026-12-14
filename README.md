@@ -41,7 +41,7 @@ Syncing runs on GitHub Actions, so no local setup is required. To rebuild the si
 
 ## License & Attribution
 
-Copyright (c) 2021-2026 xhqing and contributors. Released under [CC BY 4.0](LICENSE.md).
+Copyright (c) 2021-2026 carboncmdr and contributors. Released under [CC BY 4.0](LICENSE.md).
 
 `LICENSE.md` holds the official CC BY 4.0 legal code, verbatim and with nothing added — GitHub only recognises the licence when the file is the pure text, so the copyright line and the summary live here instead.
 
