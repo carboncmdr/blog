@@ -2,7 +2,7 @@
 
 本站是“碳基長官の藏经阁”，地址 <https://carboncmdr.github.io/blog>。
 
-全部文章按 **CC BY 4.0**（Creative Commons Attribution 4.0 International）授权，版权归 **xhqing and contributors**，起始年份 2021。许可全文在仓库根的 `LICENSE.md` 里，是官方文本原样收录。
+全部文章按 **CC BY 4.0**（Creative Commons Attribution 4.0 International）授权，版权归 **carboncmdr and contributors**，起始年份 2021。许可全文在仓库根的 `LICENSE.md` 里，是官方文本原样收录。
 
 一句话：**可以转载、可以商用，也可以改编，只要把作者、来源和许可写清楚。**
 
@@ -18,7 +18,7 @@
 
 ## 需要做的三件事
 
-1. **署名**：写明作者“xhqing”，并给出原文链接；
+1. **署名**：写明作者“carboncmdr”，并给出原文链接；
 2. **标注许可**：写明内容基于 CC BY 4.0 授权，附上许可链接 <https://creativecommons.org/licenses/by/4.0/>；
 3. **说明改动**：删了段落、改了措辞、翻译成别的语言，都说明改了什么。原样转载就写“未作修改”。
 
@@ -30,15 +30,15 @@
 
 整篇转载：
 
-> 本文作者 xhqing，原载于“碳基長官の藏经阁”：〈原文链接〉。基于 CC BY 4.0 许可转载，未作修改。
+> 本文作者 carboncmdr，原载于“碳基長官の藏经阁”：〈原文链接〉。基于 CC BY 4.0 许可转载，未作修改。
 
 节选或翻译：
 
-> 本文节选自 xhqing 的《〈文章标题〉》（〈原文链接〉），基于 CC BY 4.0 许可节选并翻译。
+> 本文节选自 carboncmdr 的《〈文章标题〉》（〈原文链接〉），基于 CC BY 4.0 许可节选并翻译。
 
 英文场景：
 
-> Adapted from “〈Article Title〉” by xhqing (〈original URL〉), licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Changes were made.
+> Adapted from “〈Article Title〉” by carboncmdr (〈original URL〉), licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Changes were made.
 
 ## 不在授权范围内
 
