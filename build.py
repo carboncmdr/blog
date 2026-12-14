@@ -49,7 +49,7 @@ SOURCE_MARK = re.compile(r"<!-- source: [^>]* -->")
 ORDER_MARK = re.compile(r"<!-- order: (\d+) -->")
 SHORT_MARK = re.compile(r"<!-- short:\s*([a-z0-9-]+)\s*-->")
 BLOCK_MATH = re.compile(r"(?<!\\)\$\$(.+?)\$\$", re.S)
-INLINE_MATH = re.compile(r"(?<!\\)\$(?!\$)([^$\n]{1,200}?)(?<!\\)\$(?!\$)")
+INLINE_MATH = re.compile(r"(?<!\\)\$(?!\$)([^$\n]+?)(?<!\\)\$(?!\$)")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 FENCE = re.compile(r"^\s*(```|~~~)")
 
@@ -58,8 +58,9 @@ SITE_TAGLINE = "量化交易 · 统计检验 · 机器学习"
 # 站点图标：深色圆角底 + 亮色六边形（碳环）+ 中心圆点。纯 SVG，16px 下轮廓仍清晰。
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="14" fill="#0d1117"/>
-<path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linejoin="round"/>
-<circle cx="32" cy="32" r="5.5" fill="#58a6ff"/>
+<circle cx="32" cy="32" r="13.4" fill="none" stroke="#58a6ff" stroke-width="4"/>
+<g stroke="#58a6ff" stroke-width="4"><line x1="45.2" y1="32.0" x2="56.2" y2="32.0"/><line x1="41.3" y1="41.3" x2="49.1" y2="49.1"/><line x1="32.0" y1="45.2" x2="32.0" y2="56.2"/><line x1="22.7" y1="41.3" x2="14.9" y2="49.1"/><line x1="18.8" y1="32.0" x2="7.8" y2="32.0"/><line x1="22.7" y1="22.7" x2="14.9" y2="14.9"/><line x1="32.0" y1="18.8" x2="32.0" y2="7.8"/><line x1="41.3" y1="22.7" x2="49.1" y2="14.9"/></g>
+<circle cx="32" cy="32" r="4.6" fill="#58a6ff"/>
 </svg>
 """
 
@@ -70,7 +71,7 @@ LIGHT_VARS = """
   --border:#e8e4dd;--border-strong:#d7d1c8;
   --accent:#1f5fa8;--accent-soft:rgba(31,95,168,.06);
   --code-bg:#f4f2ef;--code-text:#2b2b2b;
-  --glow:rgba(188,140,96,.20);--grain:.022;--mark:.13;--mark-ring:#b08a63;
+  --glow:rgba(188,140,96,.20);--grain:.022;--mark:.11;--mark-ring:#b08a63;
 """
 
 DARK_VARS = """
@@ -79,7 +80,7 @@ DARK_VARS = """
   --border:#2c2c2c;--border-strong:#3d3d3d;
   --accent:#8ab4e8;--accent-soft:rgba(138,180,232,.10);
   --code-bg:#1b1b1b;--code-text:#e2ded7;
-  --glow:rgba(120,168,230,.20);--grain:.038;--mark:.14;--mark-ring:#7fa8d8;
+  --glow:rgba(120,168,230,.20);--grain:.038;--mark:.13;--mark-ring:#7fa8d8;
 """
 
 CSS = """
@@ -245,10 +246,11 @@ body::before{
   filter:blur(8px);
 }
 .hero .mark{
-  position:absolute;right:-40px;top:6px;width:250px;height:250px;
-  opacity:var(--mark);stroke:var(--mark-ring);fill:none;stroke-width:2.2;stroke-linejoin:round;
+  position:absolute;right:-28px;top:-6px;width:212px;height:212px;
+  opacity:var(--mark);stroke:var(--mark-ring);fill:none;stroke-width:1.5;stroke-linecap:butt;
 }
-.hero .mark circle{fill:var(--mark-ring);stroke:none}
+.hero .mark .hub{fill:var(--mark-ring);stroke:none}
+.hero .mark line{stroke:var(--mark-ring)}
 @media(max-width:640px){.hero .mark{width:150px;height:150px;right:-40px;top:-10px}.hero .glow{top:-220px;height:420px}}
 """.replace("__LIGHT__", LIGHT_VARS).replace("__DARK__", DARK_VARS)
 
@@ -540,8 +542,8 @@ def build_index(posts: list[Post], check: bool) -> None:
     cats = sorted(groups, key=lambda c: (order.get(c, 999), c))
     blocks: list[str] = [
         '<div class="hero" aria-hidden="true"><div class="glow"></div>'
-        '<svg class="mark" viewBox="0 0 64 64"><path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z"/>'
-        '<circle cx="32" cy="32" r="5.5"/></svg></div>',
+        '<svg class="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13.4"/>'
+        '<g><line x1="45.2" y1="32.0" x2="56.2" y2="32.0"/><line x1="41.3" y1="41.3" x2="49.1" y2="49.1"/><line x1="32.0" y1="45.2" x2="32.0" y2="56.2"/><line x1="22.7" y1="41.3" x2="14.9" y2="49.1"/><line x1="18.8" y1="32.0" x2="7.8" y2="32.0"/><line x1="22.7" y1="22.7" x2="14.9" y2="14.9"/><line x1="32.0" y1="18.8" x2="32.0" y2="7.8"/><line x1="41.3" y1="22.7" x2="49.1" y2="14.9"/></g><circle class="hub" cx="32" cy="32" r="4.6"/></svg></div>',
         '<div class="intro">'
         '<p>量化交易、统计检验、机器学习与工程实践。</p>'
         f'<p class="count-line">共 {len(posts)} 篇 · 按分类排列</p>'
