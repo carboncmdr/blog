@@ -113,10 +113,11 @@ body{
 .site-header .wrap{display:flex;align-items:center;gap:1rem}
 .actions{display:flex;align-items:center;gap:.55rem;margin-left:auto}
 .nav-home{
-  font-size:.78rem;color:var(--muted);text-decoration:none;white-space:nowrap;
-  border:1px solid var(--border);border-radius:999px;padding:.28rem .72rem;transition:.18s;
+  width:2rem;height:2rem;border-radius:999px;border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--muted);text-decoration:none;transition:.18s;flex:none;
 }
 .nav-home:hover{border-color:var(--accent);color:var(--accent)}
+.nav-home[aria-current="page"]{opacity:.4;pointer-events:none}
 .brand{
   font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.02em;
   color:var(--text);text-decoration:none;white-space:nowrap;
@@ -290,8 +291,7 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
   <a class="brand" href="{{ root }}"><img class="avatar" src="{{ root }}assets/avatar.png" width="34" height="34" alt=""><span>{{ site_title }}</span></a>
   <p class="tagline">{{ site_tagline }}</p>
   <div class="actions">
-  <a class="nav-home" href="{{ root }}"{% if is_home %} aria-current="page"{% endif %}>首页</a>
-  <a class="nav-home" href="{{ root }}license/">许可</a>
+  <a class="nav-home" href="{{ root }}" aria-label="首页"{% if is_home %} aria-current="page"{% endif %}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.4 12 3.6l8.4 6.8"/><path d="M5.6 9.4V20.4h12.8V9.4"/><path d="M9.8 20.4v-5.2h4.4v5.2"/></svg></a>
   <button class="theme-toggle" type="button" aria-label="切换浅色 / 暗色主题"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.7 8.7 0 1 1 9.7 3.4a6.9 6.9 0 0 0 10.9 10.9z"/></svg></button>
   </div>
 </div></header>
