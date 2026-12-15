@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 变更（许可页的小红书 ID 改成 carboncmdr，2026-12-15）
+
+- **为什么改**：用户 2026-12-15 说小红书 ID 也改成了 `carboncmdr`，许可页还写着旧名 `xhqing`。上一轮只改了微信号，小红书当时没提，所以留了下来。
+- **改了什么**：`docs/license.md` 的联系方式一行，小红书从 `xhqing` 改为 `carboncmdr`；`docs/license/index.html` 用 `build_license()` 重新生成，结果与手改一致。
+- **没改的**：`CHANGELOG.md` 历史条目里出现的旧名保持原样，那是当时的记录。
+
 ### 变更（许可页的微信号改成 carboncmdr，2026-12-14）
 
 - **为什么改**：用户 2026-12-14 说微信号也已改成 `carboncmdr`，许可页里的联系方式还写着旧号。
