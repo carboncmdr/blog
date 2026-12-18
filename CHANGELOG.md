@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 变更（会话角色名改成新的四级口径，2026-12-18）
+
+- **为什么改**：用户 2026-12-18 重定义了团队会话角色——`subLeader` 改名 `projLeader`，Worker 拆成 `agentWorker`（Agent 项目 worktree）与 `projWorker`（子项目 worktree）；子项目会话改名 `<项目名>-projLeader` / `<项目名>-projWorker`。本仓库 AGENTS.md 的「会话角色边界」还写着旧名，会把 blog 主工作区会话与 worktree 会话的角色判错。
+- **改了什么**：`AGENTS.md`「会话角色边界」两条——本仓库主工作区停在 `main` 的会话改为 **projLeader**（括注旧名 subLeader），派活对象改为 projWorker；worktree 里停在非 `main` 分支的会话改为 **projWorker**；对上级项目只读时要走 `agent_call` 找其 **agentLeader**。
+- **回归风险**：无，纯文档口径更新，不涉代码、不改版本号。
+
 ## [1.11.0] - 2026-12-15
 
 ### 变更（去掉 header 的「许可」按钮，首页按钮改成房子图标，2026-12-14）
