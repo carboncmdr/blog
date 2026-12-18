@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 修复（首页的房子按钮点不动，2026-12-15）
+
+- **为什么**：上一版给 `.nav-home[aria-current="page"]` 加了 `pointer-events:none`，而首页的 `root` 是空字符串、`href` 渲染成空值，两件事叠在一起，首页上的房子按钮既点不动也没有去处。
+- **改了什么**：① 去掉 `pointer-events:none`，只保留 45% 不透明度表示「当前页」；② `href` 改用 `{{ root or './' }}`，首页渲染成 `./`，点击会重新载入首页而不是无响应。
+- **验证**：首页按钮 `href="./"`、文章页 `href="../../../"`，本地服务两处均 200。
+
 ### 变更（会话角色名改成新的四级口径，2026-12-18）
 
 - **为什么改**：用户 2026-12-18 重定义了团队会话角色——`subLeader` 改名 `projLeader`，Worker 拆成 `agentWorker`（Agent 项目 worktree）与 `projWorker`（子项目 worktree）；子项目会话改名 `<项目名>-projLeader` / `<项目名>-projWorker`。本仓库 AGENTS.md 的「会话角色边界」还写着旧名，会把 blog 主工作区会话与 worktree 会话的角色判错。
