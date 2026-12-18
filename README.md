@@ -10,7 +10,7 @@
 
 # blog
 
-Personal blog "碳基長官の藏经阁" built with [docsify](https://docsify.js.org/), published at **https://carboncmdr.github.io/blog**.
+Personal site "碳基長官の藏经阁", built as a static site and published at **https://carboncmdr.github.io**.
 
 ## Where posts come from
 
