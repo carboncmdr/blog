@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-12-18
+
 ### 修复（README 与 deploy.py 里残留的旧仓库地址，2026-12-18）
 
 - **为什么**：仓库改名后，`deploy.py` 生成 README 时写的 Repo Address、以及 README 双语署名格式里的链接仍是 `github.com/carboncmdr/blog`。
