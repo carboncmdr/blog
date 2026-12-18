@@ -45,4 +45,4 @@ Copyright (c) 2021-2026 carboncmdr and contributors. Released under [CC BY 4.0](
 
 `LICENSE.md` holds the official CC BY 4.0 legal code, verbatim and with nothing added — GitHub only recognises the licence when the file is the pure text, so the copyright line and the summary live here instead.
 
-Attribution: the licence requires credit. If you reuse or adapt this material, keep the copyright notice above, link back to [blog](https://github.com/carboncmdr/blog), and say whether you changed anything.
+Attribution: the licence requires credit. If you reuse or adapt this material, keep the copyright notice above, link back to [blog](https://github.com/carboncmdr/carboncmdr.github.io), and say whether you changed anything.

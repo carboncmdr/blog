@@ -121,7 +121,7 @@ def render_sidebar() -> str:
 
 
 def render_readme() -> str:
-    lines = ["# 碳基長官の藏经阁", "", " - **Repo Address**: https://github.com/carboncmdr/blog/"]
+    lines = ["# 碳基長官の藏经阁", "", " - **Repo Address**: https://github.com/carboncmdr/carboncmdr.github.io/"]
     return "\n".join(lines + render_entries() + render_fixed_entries()) + "\n"
 
 
