@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 修复（站点内残留的旧地址 `carboncmdr.github.io/blog`，2026-12-18）
+
+- **为什么**：仓库从 `blog` 改名为 `carboncmdr.github.io`、站点迁到根路径后，还有五处手写的旧地址没跟着改——许可页的「本站地址」、旧文章里一个 docsify hash 链接、README 双语的线上地址、AGENTS.md 的站点地址与短链域名（还有根目录 `post/` 那份旧副本）。
+- **改了什么**：全部换成 `https://carboncmdr.github.io`；README 里过时的「built with docsify」也一并改成「构建时静态生成」。
+- **遗留**：仓库根目录的 `post/` 是 `docs/post/` 的整份旧副本（28 篇重复），本次只同步了链接，没有删目录——是否清理由后续单独决定。
+- **验证**：全库搜索 `carboncmdr.github.io/blog` 结果为 0（不含 CHANGELOG 历史记录）；`validate.py` 通过。
+
 ## [1.12.0] - 2026-12-18
 
 ### 变更（站点迁到根域名、换真人头像、定位改为个人网站，2026-12-18）

@@ -10,7 +10,7 @@
 
 # blog
 
-基于 [docsify](https://docsify.js.org/) 的个人博客「碳基長官の藏经阁」，线上地址：**https://carboncmdr.github.io/blog**。
+个人网站「碳基長官の藏经阁」，构建时静态生成，线上地址：**https://carboncmdr.github.io**。
 
 ## 文章从哪来
 
