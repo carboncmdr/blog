@@ -33,11 +33,11 @@ from jinja2 import Template
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 POSTS = DOCS / "post"
-SITE = "https://carboncmdr.github.io/blog"       # 站点根（改域名时只改这一行）
-SITE_PATH = "/blog"                           # 部署子路径，首页旧链接跳转用
+SITE = "https://carboncmdr.github.io"             # 站点根（改域名时只改这一行）
+SITE_PATH = ""                                # 站点在根路径，旧链接跳转不再需要前缀
 CATEGORY_ORDER = ["复利与交易", "Statistics", "模式识别与机器学习"]  # 首页分类排序，未列的按名称排后面
 SITE_TITLE = "碳基長官の藏经阁"
-SITE_DESC = "碳基長官の藏经阁：量化交易、统计检验、机器学习与工程实践的技术笔记。"
+SITE_DESC = "碳基長官的个人网站：量化交易、统计检验、机器学习与工程实践。"
 AUTHOR = "碳基長官"
 KATEX_BIN = ROOT / "tmp" / "node" / "node_modules" / ".bin" / "katex"
 MATH_RENDERER = ROOT / "scripts" / "render_math.js"
@@ -560,8 +560,8 @@ def build_index(posts: list[Post], check: bool) -> None:
         '<svg class="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13.4"/>'
         '<g><line x1="45.2" y1="32.0" x2="56.2" y2="32.0"/><line x1="41.3" y1="41.3" x2="49.1" y2="49.1"/><line x1="32.0" y1="45.2" x2="32.0" y2="56.2"/><line x1="22.7" y1="41.3" x2="14.9" y2="49.1"/><line x1="18.8" y1="32.0" x2="7.8" y2="32.0"/><line x1="22.7" y1="22.7" x2="14.9" y2="14.9"/><line x1="32.0" y1="18.8" x2="32.0" y2="7.8"/><line x1="41.3" y1="22.7" x2="49.1" y2="14.9"/></g><circle class="hub" cx="32" cy="32" r="4.6"/></svg></div>',
         '<div class="intro">'
-        '<p>量化交易、统计检验、机器学习与工程实践。</p>'
-        f'<p class="count-line">共 {len(posts)} 篇 · 按分类排列</p>'
+        '<p>我是碳基長官。这里放我长期在做的几件事：量化交易、统计检验、机器学习与工程实践。</p>'
+        f'<p class="count-line">共 {len(posts)} 篇</p>'
         "</div>"
     ]
     for cat in cats:

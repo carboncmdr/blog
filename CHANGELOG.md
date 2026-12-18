@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 变更（站点迁到根域名、换真人头像、定位改为个人网站，2026-12-18）
+
+- **为什么改**：用户 2026-12-18 定下三条——网站定位是个人网站（不是博客）；头像换成指定的真人照；域名不要带 `blog`。
+- **改了什么**：① `SITE` 从 `https://carboncmdr.github.io/blog` 改成 `https://carboncmdr.github.io`，`SITE_PATH` 置空，全部 28 篇文章、首页、sitemap、llms.txt、feed 的 canonical 与内部链接随之重算；② 头像换成真人照，缩到 160×160（46 KB）；③ `SITE_DESC` 与首页导语改成个人网站口径（「我是碳基長官。这里放我长期在做的几件事……」）。
+- **配套动作**：仓库随后从 `carboncmdr/blog` 改名为 `carboncmdr/carboncmdr.github.io`，Pages 站点从 `/blog/` 迁到根路径。旧地址 `carboncmdr.github.io/blog/` 将失效（GitHub Pages 的根仓库无法为子路径做重定向）。
+- **验证**：`validate.py` 通过；canonical 已无 `/blog` 前缀；短链页相对路径在根路径下同样成立。
+
 ## [1.11.1] - 2026-12-15
 
 ### 修复（首页的房子按钮点不动，2026-12-15）
