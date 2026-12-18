@@ -1,6 +1,6 @@
 # 碳基長官の藏经阁
 
- - **Repo Address**: https://github.com/carboncmdr/blog/
+ - **Repo Address**: https://github.com/carboncmdr/carboncmdr.github.io/
  - :books: **Conda相关**
    - [常用Conda命令汇总](post/Conda相关/常用Conda命令汇总.md)
  - :books: **Docker相关**

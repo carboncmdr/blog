@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 修复（README 与 deploy.py 里残留的旧仓库地址，2026-12-18）
+
+- **为什么**：仓库改名后，`deploy.py` 生成 README 时写的 Repo Address、以及 README 双语署名格式里的链接仍是 `github.com/carboncmdr/blog`。
+- **改了什么**：三处换成新仓库地址，重新生成 `docs/README.md`。
+- **验证**：全库搜索 `carboncmdr/blog` 为 0；`validate.py` 通过。
+
 ### 修复（站点内残留的旧地址 `carboncmdr.github.io/blog`，2026-12-18）
 
 - **为什么**：仓库从 `blog` 改名为 `carboncmdr.github.io`、站点迁到根路径后，还有五处手写的旧地址没跟着改——许可页的「本站地址」、旧文章里一个 docsify hash 链接、README 双语的线上地址、AGENTS.md 的站点地址与短链域名（还有根目录 `post/` 那份旧副本）。
